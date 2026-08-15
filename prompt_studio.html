@@ -3,272 +3,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<title>Prompt Studio — AI Prompt Generator</title>
+<title>ถึงอ้วน, คนไกล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b1020; --panel:#121a2b; --panel2:#182238; --text:#eef2ff;
-  --muted:#9aa7bd; --primary:#7c3aed; --primary2:#5b21b6; --border:#27344d;
-  --good:#22c55e; --danger:#ef4444; --shadow:0 18px 50px rgba(0,0,0,.28);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:radial-gradient(circle at top,#172554 0,#0b1020 42%,#070b15 100%);
-  color:var(--text);min-height:100vh;
-}
-.container{width:min(1100px,94%);margin:auto;padding:24px 0 50px}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#2563eb);font-size:22px;box-shadow:var(--shadow)}
-h1{font-size:24px;margin:0}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}
-.btn{
-  border:1px solid var(--border);background:var(--panel2);color:var(--text);
-  padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:700;
-}
-.btn:hover{filter:brightness(1.15)}
-.primary{background:linear-gradient(135deg,var(--primary),#2563eb);border:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:rgba(18,26,43,.88);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-.card h2{font-size:16px;margin:0 0 14px}
-label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}
-.mode-grid,.level-grid,.format-grid{display:grid;gap:8px}
-.mode-grid{grid-template-columns:repeat(4,1fr)}
-.level-grid{grid-template-columns:repeat(4,1fr)}
-.format-grid{grid-template-columns:repeat(3,1fr)}
-.option{
-  border:1px solid var(--border);background:#10182a;color:var(--text);
-  padding:11px 8px;border-radius:11px;cursor:pointer;text-align:center;font-size:13px;
-}
-.option.active{border-color:#8b5cf6;background:rgba(124,58,237,.22);box-shadow:0 0 0 1px rgba(139,92,246,.25) inset}
-textarea,select,input{
-  width:100%;border:1px solid var(--border);background:#0c1424;color:var(--text);
-  border-radius:12px;padding:12px;font:inherit;outline:none;
-}
-textarea:focus,input:focus,select:focus{border-color:#8b5cf6}
-textarea{min-height:125px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.range-row{display:flex;align-items:center;gap:10px}
-input[type=range]{accent-color:#8b5cf6;padding:0}
-.value{min-width:42px;text-align:right;font-weight:700}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.output{min-height:310px;white-space:pre-wrap;line-height:1.7;color:#e7eaf3}
-.score{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.score strong{font-size:25px}
-.meter{height:8px;background:#202b42;border-radius:99px;overflow:hidden}
-.meter span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);width:0;transition:.3s}
-.history{margin-top:18px}
-.history-item{border:1px solid var(--border);background:#0e1728;border-radius:12px;padding:11px;margin-top:8px;cursor:pointer}
-.history-item small{color:var(--muted)}
-.empty{color:var(--muted);text-align:center;padding:20px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;border:1px solid var(--border);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-@media(max-width:800px){
-  .grid{grid-template-columns:1fr}.mode-grid{grid-template-columns:repeat(2,1fr)}
-  .level-grid{grid-template-columns:repeat(2,1fr)}.format-grid{grid-template-columns:repeat(2,1fr)}
-  header{align-items:flex-start}
-}
+  :root{
+    --night: #1c1a2b;
+    --night-deep: #14121f;
+    --card: #242137;
+    --blush: #f2b9c4;
+    --blush-soft: #f2b9c433;
+    --gold: #ecd2a3;
+    --cream: #f4efe8;
+    --lavender: #ab9fce;
+    --line: #ffffff14;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    background: var(--night);
+    color: var(--cream);
+    font-family: 'Sarabun', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, #2c2748 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 15%, #34294a55 0%, transparent 70%),
+      linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+    position:relative;
+    display:flex;
+    justify-content:center;
+    padding: 6vh 5vw 10vh;
+  }
+
+  /* starfield */
+  .stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background: var(--cream);
+    border-radius:50%;
+    opacity:0.35;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; }
+    50%{ opacity:0.75; }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:520px;
+    width:100%;
+  }
+
+  /* header / moon scene */
+  .scene{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    margin-bottom:56px;
+    text-align:center;
+  }
+
+  .moon{
+    width:46px;
+    height:46px;
+    position:relative;
+    border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 32px 6px #ecd2a344;
+    animation: breathe 5s ease-in-out infinite;
+  }
+  .moon::after{
+    content:"";
+    position:absolute;
+    width:38px; height:38px;
+    background: var(--night);
+    border-radius:50%;
+    top:2px; left:14px;
+  }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1); box-shadow: 0 0 28px 4px #ecd2a333; }
+    50%{ transform:scale(1.06); box-shadow: 0 0 40px 10px #ecd2a355; }
+  }
+
+  .eyebrow{
+    font-family:'Prompt', sans-serif;
+    font-weight:400;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: var(--lavender);
+    text-transform:uppercase;
+  }
+
+  .title{
+    font-family:'Prompt', sans-serif;
+    font-weight:500;
+    font-size: clamp(28px, 6vw, 40px);
+    color: var(--cream);
+    line-height:1.3;
+  }
+  .title span{
+    color: var(--blush);
+  }
+
+  .status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Prompt', sans-serif;
+    font-size:13px;
+    color: var(--lavender);
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff08;
+  }
+  .dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--blush);
+    animation: pulse-dot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{ opacity:0.4; transform:scale(0.85); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+
+  /* letter body */
+  .letter{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+
+  .letter p{
+    font-size: 16.5px;
+    line-height:1.95;
+    color: #e9e3f2cc;
+    font-weight:300;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin: 6px 0;
+    color: var(--lavender);
+    opacity:0.6;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  .divider span{
+    font-size:11px;
+    letter-spacing:0.2em;
+  }
+
+  /* possessive callout — the signature element */
+  .guard{
+    position:relative;
+    margin: 8px 0 4px;
+    padding: 26px 24px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #2c2743 0%, #221f36 100%);
+    border: 1px solid var(--blush-soft);
+    overflow:hidden;
+  }
+  .guard::before{
+    content:"";
+    position:absolute;
+    top:-40%; right:-20%;
+    width:180px; height:180px;
+    background: radial-gradient(circle, #f2b9c422 0%, transparent 70%);
+    animation: drift 8s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform: translate(0,0); }
+    50%{ transform: translate(-12px, 10px); }
+  }
+  .guard-label{
+    font-family:'Prompt', sans-serif;
+    font-size:12px;
+    letter-spacing:0.18em;
+    color: var(--blush);
+    text-transform:uppercase;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .heart{
+    width:12px; height:12px;
+    position:relative;
+    transform: rotate(45deg);
+    background: var(--blush);
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  .heart::before, .heart::after{
+    content:"";
+    position:absolute;
+    width:12px; height:12px;
+    background: var(--blush);
+    border-radius:50%;
+  }
+  .heart::before{ top:-6px; left:0; }
+  .heart::after{ top:0; left:-6px; }
+  @keyframes heartbeat{
+    0%,100%{ transform: rotate(45deg) scale(1); }
+    50%{ transform: rotate(45deg) scale(1.18); }
+  }
+  .guard p{
+    position:relative;
+    z-index:1;
+    font-size:16.5px;
+    line-height:1.95;
+    color: var(--cream);
+  }
+
+  .signoff{
+    margin-top: 44px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .signoff .line1{
+    font-family:'Prompt', sans-serif;
+    font-size: 20px;
+    font-weight:500;
+    color: var(--blush);
+  }
+  .signoff .line2{
+    font-size: 14px;
+    color: var(--lavender);
+    font-weight:300;
+  }
+
+  .footer-note{
+    margin-top: 56px;
+    text-align:center;
+    font-size: 12px;
+    letter-spacing:0.1em;
+    color: #ffffff33;
+    font-family:'Prompt', sans-serif;
+  }
+
+  /* dancing chibi — signature little companion */
+  .dancer-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin: 6px 0 48px;
+  }
+  .dancer{
+    position:relative;
+    width:64px;
+    height:88px;
+    transform-origin: bottom center;
+    animation: dance-bob 1.15s ease-in-out infinite;
+  }
+  @keyframes dance-bob{
+    0%,100%{ transform: translateY(0) rotate(-7deg); }
+    50%{ transform: translateY(-9px) rotate(7deg); }
+  }
+  .dancer .head{
+    position:absolute;
+    top:0; left:10px;
+    width:44px; height:44px;
+    background: var(--blush);
+    border-radius:50%;
+    box-shadow: 0 0 18px 2px #f2b9c433;
+  }
+  .dancer .eye{
+    position:absolute;
+    top:19px;
+    width:4px; height:4px;
+    background: var(--night-deep);
+    border-radius:50%;
+  }
+  .dancer .eye-l{ left:13px; }
+  .dancer .eye-r{ left:27px; }
+  .dancer .cheek{
+    position:absolute;
+    top:25px;
+    width:7px; height:4px;
+    background:#e88a9c;
+    border-radius:50%;
+    opacity:0.75;
+  }
+  .dancer .cheek-l{ left:6px; }
+  .dancer .cheek-r{ left:31px; }
+  .dancer .smile{
+    position:absolute;
+    top:25px; left:18px;
+    width:9px; height:5px;
+    border-bottom:2px solid var(--night-deep);
+    border-radius:0 0 10px 10px;
+  }
+  .dancer .torso{
+    position:absolute;
+    top:40px; left:15px;
+    width:34px; height:30px;
+    background: var(--gold);
+    border-radius:16px 16px 13px 13px;
+  }
+  .dancer .arm{
+    position:absolute;
+    top:42px;
+    width:5px; height:21px;
+    background: var(--gold);
+    border-radius:4px;
+    transform-origin: top center;
+  }
+  .dancer .arm-l{
+    left:5px;
+    animation: arm-left 1.15s ease-in-out infinite;
+  }
+  .dancer .arm-r{
+    left:54px;
+    animation: arm-right 1.15s ease-in-out infinite;
+  }
+  @keyframes arm-left{
+    0%,100%{ transform: rotate(-35deg); }
+    50%{ transform: rotate(35deg); }
+  }
+  @keyframes arm-right{
+    0%,100%{ transform: rotate(35deg); }
+    50%{ transform: rotate(-35deg); }
+  }
+  .dancer .leg{
+    position:absolute;
+    top:68px;
+    width:6px; height:15px;
+    background:#d9b98a;
+    border-radius:4px;
+  }
+  .dancer .leg-l{ left:19px; }
+  .dancer .leg-r{ left:39px; }
+
+  .dance-caption{
+    font-family:'Prompt', sans-serif;
+    font-size:12px;
+    letter-spacing:0.05em;
+    color: var(--lavender);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; }
+  }
+
+  @media (max-width:480px){
+    body{ padding: 8vh 6vw 10vh; }
+    .letter p, .guard p{ font-size:15.5px; }
+  }
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-  <div class="logo">
-    <div class="logo-icon">✨</div>
-    <div><h1>Prompt Studio</h1><div class="subtitle">สร้างคำสั่ง AI ให้ตรงเป้าหมายมากขึ้น</div></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <div class="scene">
+    <div class="moon"></div>
+    <div class="eyebrow">คืนนี้ ดึกมากแล้ว</div>
+    <h1 class="title">ถึง <span>อ้วน</span> คนไกล</h1>
+    <div class="status"><span class="dot"></span> ขอโทษอยู่เงียบ ๆ</div>
   </div>
-  <button class="btn" id="themeBtn">☀️ สลับธีม</button>
-</header>
 
-<div class="grid">
-<section class="card">
-<h2>⚙️ ตั้งค่า Prompt</h2>
+  <div class="dancer-wrap">
+    <div class="dancer">
+      <div class="arm arm-l"></div>
+      <div class="arm arm-r"></div>
+      <div class="head">
+        <div class="eye eye-l"></div>
+        <div class="eye eye-r"></div>
+        <div class="cheek cheek-l"></div>
+        <div class="cheek cheek-r"></div>
+        <div class="smile"></div>
+      </div>
+      <div class="torso"></div>
+      <div class="leg leg-l"></div>
+      <div class="leg leg-r"></div>
+    </div>
+    <div class="dance-caption">มาเต้นแก้เขินให้อ้วนยิ้มหน่อย 💃</div>
+  </div>
 
-<label>โหมด</label>
-<div class="mode-grid" id="modes">
-  <button class="option active" data-mode="การเงิน">💰 การเงิน</button>
-  <button class="option" data-mode="การเรียน">📚 การเรียน</button>
-  <button class="option" data-mode="การเขียนโค้ด">💻 โค้ด</button>
-  <button class="option" data-mode="การเขียน">✍️ การเขียน</button>
+  <div class="letter">
+    <p>ดึกโคตร ๆ แล้วว่ะอ้วน สายเพิ่งตัดไปเมื่อกี้ แล้วดูสภาพเราดิ ก่อนนอนดันมาทะเลาะกันเรื่องเดิม ๆ อีก นั่งมองหน้าจอในห้องมืด ๆ แล้วโคตรหงุดหงิดตัวเอง ที่ปล่อยให้อารมณ์เฮงซวยมันพาไปจนเถียงกันซะยับ</p>
+
+    <p>พอนึกถึงคำว่า "เลิกกันเถอะ" ที่หลุดปากไปเมื่อกี้ ใจมันฮวบลงไปตาตุ่มเลยว่ะอ้วน ความจริงคือไม่ได้อยากพูดคำนั้นเลยสักนิด ปากกับใจแม่งสวนทางกันชิบหายตอนโมโหเนี่ย</p>
+
+    <p>ระยะทางแม่งโคตรน่าหงุดหงิดเลยวะ พอทะเลาะกันแล้วอยากดึงอ้วนมาเคลียร์ต่อหน้า แต่มันทำไม่ได้ไง ได้แต่นั่งมองหน้าจอมือถือ แล้วก็คิดในใจว่าอย่าเพิ่งงอนจนเทกันไปจริง ๆ เลยนะวะ</p>
+
+    <div class="divider"><span>แต่ลึก ๆ แล้ว</span></div>
+
+    <div class="guard">
+      <div class="guard-label"><span class="heart"></span> ปากบอกเลิก แต่ใจไม่เคยคิดแบบนั้น</div>
+      <p>รู้ป่ะ... ปากบอกเลิกแต่ใจแม่งโคตรจะหวงอ้วนเลย หวงทุกอย่าง กลัวใครมาวุ่นวาย กลัวความไกลมันทำพัง ไม่อยากให้ใครมาแทนที่พื้นที่ตรงนี้เลย ลึก ๆ คือโคตรไม่อยากเสียอ้วนไปเหมือนกัน</p>
+    </div>
+
+    <p>ป่านนี้อ้วนคงหลับตาหนีไปนอนแล้วมั้ง เค้าขอโทษสำหรับทุกคำพูดแย่ ๆ เมื่อกี้ ขอโทษที่ปากเสียใส่ทั้งที่ไม่ได้คิดแบบนั้นจริง ๆ อย่าเก็บคำว่าเลิกไปคิดมากเลย มันแค่อารมณ์ชั่ววูบ</p>
+  </div>
+
+  <div class="signoff">
+    <div class="line1">ตื่นมาพรุ่งนี้... เลิกโกรธกันนะอ้วน</div>
+    <div class="line2">มาคุยกันดี ๆ เค้าพร้อมเคลียร์ ไม่ว่าจะอยู่ไกลแค่ไหน<br>ก็ยังอยู่ตรงนี้แหละ</div>
+    <div class="line1" style="margin-top:8px;">ฝันดีอ้วน 🤍</div>
+  </div>
+
+  <div class="footer-note">เขียนไว้ตอนที่อ้วนหลับไปแล้ว, ขอโทษและยังรักอยู่เสมอ</div>
+
 </div>
-
-<label>ระดับความละเอียด</label>
-<div class="level-grid" id="levels">
-  <button class="option" data-level="สั้น">สั้น</button>
-  <button class="option active" data-level="ปานกลาง">ปานกลาง</button>
-  <button class="option" data-level="ละเอียด">ละเอียด</button>
-  <button class="option" data-level="ละเอียดมาก">ละเอียดมาก</button>
-</div>
-
-<div class="row">
-<div>
-<label>รูปแบบคำตอบ</label>
-<select id="format">
-<option>อธิบายเป็นขั้นตอน</option>
-<option>Bullet points</option>
-<option>ตาราง</option>
-<option>Checklist</option>
-<option>Markdown</option>
-<option>ผสมตามความเหมาะสม</option>
-</select>
-</div>
-<div>
-<label>ระดับผู้รับคำตอบ</label>
-<select id="audience">
-<option>มือใหม่</option><option>ระดับกลาง</option><option>ระดับสูง</option><option>ผู้เชี่ยวชาญ</option>
-</select>
-</div>
-</div>
-
-<label>ความลึกในการวิเคราะห์ <span id="depthVal">70%</span></label>
-<div class="range-row"><input id="depth" type="range" min="0" max="100" value="70"><span class="value" id="depthNum">70</span></div>
-
-<label>บริบท / ข้อมูลเพิ่มเติม</label>
-<textarea id="context" placeholder="เช่น ฉันเป็นนักเรียน มีงบ 5,000 บาท มีเวลา 2 ชั่วโมงต่อวัน..."></textarea>
-
-<label>คำถามหรือสิ่งที่ต้องการให้ AI ทำ</label>
-<textarea id="task" placeholder="พิมพ์หัวข้อหรือคำถามของคุณที่นี่..." autofocus></textarea>
-
-<div class="actions">
-<button class="btn primary" id="generate">✨ สร้าง Prompt</button>
-<button class="btn" id="clear">ล้าง</button>
-</div>
-</section>
-
-<section class="card">
-<h2>📊 คุณภาพ Prompt</h2>
-<div class="score"><span>Prompt Score</span><strong id="score">0/100</strong></div>
-<div class="meter"><span id="meter"></span></div>
-
-<label>Prompt ที่สร้าง</label>
-<div class="output" id="output">กรอกคำถามแล้วกด “สร้าง Prompt”</div>
-
-<div class="actions">
-<button class="btn primary" id="copy">📋 คัดลอก</button>
-<button class="btn" id="regenerate">🔄 สร้างใหม่</button>
-<button class="btn" id="save">⭐ บันทึก</button>
-</div>
-</section>
-</div>
-
-<section class="card history">
-<h2>🕘 ประวัติ Prompt</h2>
-<div id="history"></div>
-</section>
-
-<footer>Prompt Studio ทำงานฝั่งเครื่องของคุณ • ไม่ส่งข้อมูลไปเซิร์ฟเวอร์</footer>
-</div>
-<div class="toast" id="toast">คัดลอกแล้ว</div>
 
 <script>
-const state={mode:"การเงิน",level:"ปานกลาง"};
-const $=id=>document.getElementById(id);
-
-document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active"); state.mode=b.dataset.mode;
-});
-document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-level]").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active"); state.level=b.dataset.level;
-});
-$("depth").oninput=e=>{$("depthNum").textContent=e.target.value;$("depthVal").textContent=e.target.value+"%";};
-
-function buildPrompt(){
-  const task=$("task").value.trim(), context=$("context").value.trim();
-  if(!task){showToast("กรุณาใส่คำถามก่อน");return "";}
-  const detail={
-    "สั้น":"ตอบให้กระชับ เน้นเฉพาะสาระสำคัญ ไม่วกวน",
-    "ปานกลาง":"อธิบายอย่างเป็นระบบ มีเหตุผลและตัวอย่างที่จำเป็น",
-    "ละเอียด":"อธิบายเชิงลึก แบ่งหัวข้อ มีขั้นตอน ตัวอย่าง ข้อดีข้อเสีย และข้อควรระวัง",
-    "ละเอียดมาก":"วิเคราะห์อย่างละเอียดที่สุดเท่าที่จำเป็น แบ่งเป็นหัวข้อย่อย อธิบายเหตุผล สมมติฐาน ตัวเลขหรือตัวอย่างเมื่อเหมาะสม เปรียบเทียบทางเลือก ข้อจำกัด ความเสี่ยง และขั้นตอนนำไปใช้จริง"
-  }[state.level];
-  let modeRule={
-    "การเงิน":"หากมีตัวเลข ให้แสดงสมมติฐาน สูตร/วิธีคำนวณ และแยกความเสี่ยงทางการเงินอย่างชัดเจน ไม่รับประกันผลตอบแทน",
-    "การเรียน":"สอนจากพื้นฐานไปขั้นสูง ใช้ภาษาที่เหมาะกับผู้เรียน ตรวจความเข้าใจ และยกตัวอย่างหรือแบบฝึกหัดเมื่อเหมาะสม",
-    "การเขียนโค้ด":"อธิบายโครงสร้างโค้ด วิธีทำงาน จุดผิดพลาดที่พบบ่อย และตัวอย่างโค้ดที่อ่านง่าย พร้อมคำนึงถึงความปลอดภัย",
-    "การเขียน":"ปรับภาษาให้ตรงวัตถุประสงค์ กลุ่มผู้อ่าน และโทนที่ต้องการ พร้อมโครงสร้างที่ชัดเจน"
-  }[state.mode];
-
-  return `คุณคือผู้เชี่ยวชาญด้าน${state.mode}
-
-งานที่ต้องทำ:
-${task}
-
-บริบทเพิ่มเติม:
-${context||"ไม่มีบริบทเพิ่มเติม"}
-
-ข้อกำหนด:
-1. ระดับความละเอียด: ${state.level}
-2. ${detail}
-3. กลุ่มผู้รับคำตอบ: ${$("audience").value}
-4. รูปแบบผลลัพธ์: ${$("format").value}
-5. ระดับความลึกในการวิเคราะห์: ${$("depth").value}/100
-6. ${modeRule}
-7. หากข้อมูลไม่เพียงพอ ให้ระบุข้อมูลที่ขาดและตั้งสมมติฐานอย่างชัดเจนแทนการแต่งข้อมูล
-8. จัดลำดับคำตอบให้อ่านง่าย และปิดท้ายด้วยข้อสรุปหรือขั้นตอนถัดไปที่นำไปใช้ได้จริง`;
-}
-
-function quality(){
-  let s=20;
-  if($("task").value.trim())s+=25;
-  if($("context").value.trim())s+=15;
-  if(state.mode)s+=10;
-  if(state.level)s+=10;
-  if($("format").value)s+=5;
-  if($("audience").value)s+=5;
-  if(Number($("depth").value)>=60)s+=10;
-  s=Math.min(100,s);
-  $("score").textContent=s+"/100"; $("meter").style.width=s+"%";
-}
-function generate(save=false){
-  const p=buildPrompt(); if(!p)return;
-  $("output").textContent=p; quality();
-  if(save)addHistory(p);
-}
-$("generate").onclick=()=>generate();
-$("regenerate").onclick=()=>generate();
-
-$("copy").onclick=async()=>{
-  const p=$("output").textContent;
-  if(!p || p.startsWith("กรอกคำถาม"))return showToast("ยังไม่มี Prompt");
-  await navigator.clipboard.writeText(p);showToast("คัดลอก Prompt แล้ว");
-};
-$("save").onclick=()=>{
-  const p=$("output").textContent;
-  if(!p || p.startsWith("กรอกคำถาม"))return showToast("ยังไม่มี Prompt");
-  addHistory(p);showToast("บันทึกแล้ว");
-};
-$("clear").onclick=()=>{
-  $("task").value="";$("context").value="";$("output").textContent="กรอกคำถามแล้วกด “สร้าง Prompt”";
-  $("score").textContent="0/100";$("meter").style.width="0%";
-};
-function addHistory(prompt){
-  let h=JSON.parse(localStorage.getItem("promptHistory")||"[]");
-  h.unshift({prompt,mode:state.mode,date:new Date().toLocaleString("th-TH")});
-  h=h.slice(0,20);localStorage.setItem("promptHistory",JSON.stringify(h));renderHistory();
-}
-function renderHistory(){
-  const h=JSON.parse(localStorage.getItem("promptHistory")||"[]");
-  $("history").innerHTML=h.length?h.map((x,i)=>`<div class="history-item" data-i="${i}"><b>${escapeHtml(x.mode)}</b><br><small>${escapeHtml(x.date)}</small><div>${escapeHtml(x.prompt.slice(0,140))}${x.prompt.length>140?"…":""}</div></div>`).join(""):'<div class="empty">ยังไม่มีประวัติ</div>';
-  document.querySelectorAll(".history-item").forEach(el=>el.onclick=()=>{
-    const arr=JSON.parse(localStorage.getItem("promptHistory")||"[]");$("output").textContent=arr[el.dataset.i].prompt;quality();window.scrollTo({top:0,behavior:"smooth"});
-  });
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
-function showToast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800);}
-$("themeBtn").onclick=()=>{
-  document.body.classList.toggle("light");
-  if(document.body.classList.contains("light")){
-    document.documentElement.style.setProperty("--bg","#f3f4f6");document.documentElement.style.setProperty("--panel","#fff");
-    document.documentElement.style.setProperty("--panel2","#f3f4f6");document.documentElement.style.setProperty("--text","#111827");
-    document.documentElement.style.setProperty("--muted","#64748b");document.documentElement.style.setProperty("--border","#dbe2ea");
-  }else{
-    location.reload();
+  const starField = document.getElementById('stars');
+  const total = 60;
+  for(let i=0;i<total;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random()*100+'vh';
+    s.style.left = Math.random()*100+'vw';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    s.style.opacity = (Math.random()*0.4+0.15).toFixed(2);
+    starField.appendChild(s);
   }
-};
-renderHistory();
 </script>
+
 </body>
 </html>
